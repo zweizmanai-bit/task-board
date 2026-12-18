@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לוח משימות</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>לוח משימות</h1>
+    <form id="add-form" class="add-form" autocomplete="off">
+      <input id="task-title" type="text" placeholder="משימה חדשה…" required maxlength="120" />
+      <select id="task-priority" aria-label="עדיפות">
+        <option value="low">נמוכה</option>
+        <option value="medium" selected>בינונית</option>
+        <option value="high">גבוהה</option>
+      </select>
+      <button type="submit">הוספה</button>
+    </form>
+    <input id="search" class="search" type="search" placeholder="חיפוש…" aria-label="חיפוש משימות" />
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo">
+      <h2>לביצוע <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="doing">
+      <h2>בתהליך <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="done">
+      <h2>הושלם <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card" draggable="true">
+      <span class="badge"></span>
+      <p class="title" title="לחיצה כפולה לעריכה"></p>
+      <div class="actions">
+        <button class="move-back" aria-label="הזזה אחורה">→</button>
+        <button class="move-next" aria-label="הזזה קדימה">←</button>
+        <button class="delete" aria-label="מחיקה">✕</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
